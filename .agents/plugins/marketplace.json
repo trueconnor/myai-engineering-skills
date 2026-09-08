@@ -1,0 +1,20 @@
+{
+  "name": "myai-engineering",
+  "interface": {
+    "displayName": "MyAI Engineering"
+  },
+  "plugins": [
+    {
+      "name": "myai-engineering-skills",
+      "source": {
+        "source": "local",
+        "path": "./plugins/myai-engineering-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

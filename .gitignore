@@ -1,0 +1,7 @@
+.DS_Store
+.myai/
+AGENTS.md
+PROJECT.md
+node_modules/
+coverage/
+*.log

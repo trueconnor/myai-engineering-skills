@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">MyAI Engineering Skills architecture</title>
+  <desc id="desc">A complete installed capability library is progressively routed from evidence to a small set of loaded skills and then to authorized implementation and verification.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset="1" stop-color="#102a43"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#35d0ba"/>
+      <stop offset="1" stop-color="#53a7ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#75a8c8"/>
+    </marker>
+    <style>
+      .title{font:700 38px ui-sans-serif,system-ui,-apple-system,sans-serif;fill:#f6fbff}.sub{font:400 18px ui-sans-serif,system-ui,-apple-system,sans-serif;fill:#a9c2d5}.h{font:700 21px ui-sans-serif,system-ui,-apple-system,sans-serif;fill:#f6fbff}.b{font:400 16px ui-sans-serif,system-ui,-apple-system,sans-serif;fill:#c8dbea}.tiny{font:500 14px ui-sans-serif,system-ui,-apple-system,sans-serif;fill:#96b4c9}.num{font:700 16px ui-monospace,SFMono-Regular,monospace;fill:#06121f}.line{fill:none;stroke:#75a8c8;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#4c7590;stroke-width:2;stroke-dasharray:8 8;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="980" rx="28" fill="url(#bg)"/>
+  <text x="70" y="75" class="title">Complete at rest. Sparse in context.</text>
+  <text x="70" y="110" class="sub">MyAI Engineering Skills · architecture, layers and trigger boundaries</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="160" width="350" height="670" rx="24" fill="#0c1d2c" stroke="#28506b" stroke-width="2"/>
+    <rect x="90" y="200" width="290" height="155" rx="18" fill="#122c3f"/>
+    <circle cx="125" cy="235" r="17" fill="#35d0ba"/><text x="120" y="241" class="num">1</text>
+    <text x="155" y="242" class="h">Observable evidence</text>
+    <text x="120" y="280" class="b">Task language · explicit request</text>
+    <text x="120" y="308" class="b">Files · dependencies · imports</text>
+    <text x="120" y="336" class="b">Project stage · negative signals</text>
+
+    <rect x="90" y="390" width="290" height="175" rx="18" fill="#122c3f"/>
+    <circle cx="125" cy="425" r="17" fill="#53a7ff"/><text x="120" y="431" class="num">2</text>
+    <text x="155" y="432" class="h">Cue router</text>
+    <text x="120" y="470" class="b">Strong signal → direct match</text>
+    <text x="120" y="498" class="b">Weak cues → require 2 classes</text>
+    <text x="120" y="526" class="b">Veto cross-framework mistakes</text>
+    <text x="120" y="550" class="tiny">Output: 1 primary + ≤2 complements</text>
+
+    <rect x="90" y="600" width="290" height="190" rx="18" fill="#122c3f"/>
+    <circle cx="125" cy="635" r="17" fill="#f6c85f"/><text x="120" y="641" class="num">3</text>
+    <text x="155" y="642" class="h">Progressive loading</text>
+    <text x="120" y="680" class="b">A. short native descriptions</text>
+    <text x="120" y="708" class="b">B. selected skill body</text>
+    <text x="120" y="736" class="b">C. linked references/scripts</text>
+    <text x="120" y="770" class="tiny">No match: kernel only</text>
+  </g>
+
+  <path d="M410 485 C470 485 470 485 525 485" class="line"/>
+
+  <g filter="url(#shadow)">
+    <rect x="525" y="160" width="520" height="670" rx="24" fill="#0c1d2c" stroke="#2b6680" stroke-width="2"/>
+    <text x="565" y="210" class="h">Complete installed distribution</text>
+    <text x="565" y="240" class="sub">Availability is not context injection</text>
+
+    <rect x="565" y="280" width="440" height="130" rx="18" fill="#12352f" stroke="#35d0ba"/>
+    <text x="595" y="320" class="h">Kernel · 9 native skills</text>
+    <text x="595" y="354" class="b">methods · doctrine · character · loop</text>
+    <text x="595" y="382" class="b">frontend · backend · ML · hardware · security</text>
+
+    <rect x="565" y="445" width="440" height="130" rx="18" fill="#152f4a" stroke="#53a7ff"/>
+    <text x="595" y="485" class="h">Vercel · 35 pinned skills</text>
+    <text x="595" y="519" class="b">Next.js · React · AI SDK · deployment</text>
+    <text x="595" y="547" class="b">functions · caching · storage · workflow · …</text>
+
+    <rect x="565" y="610" width="440" height="155" rx="18" fill="#3a3020" stroke="#f6c85f"/>
+    <text x="595" y="650" class="h">Original specialist modules · 7</text>
+    <text x="595" y="684" class="b">mobile · WeChat Mini Program · web quality</text>
+    <text x="595" y="712" class="b">React composition · transitions · writing</text>
+    <text x="595" y="740" class="b">Vercel optimization</text>
+  </g>
+
+  <path d="M1045 485 C1100 485 1100 485 1150 485" class="line"/>
+  <path d="M785 830 C785 875 1190 875 1190 830" class="dash"/>
+
+  <g filter="url(#shadow)">
+    <rect x="1150" y="160" width="390" height="670" rx="24" fill="#0c1d2c" stroke="#28506b" stroke-width="2"/>
+    <rect x="1190" y="210" width="310" height="150" rx="18" fill="#182c3c"/>
+    <circle cx="1225" cy="245" r="17" fill="#d08cff"/><text x="1220" y="251" class="num">4</text>
+    <text x="1255" y="252" class="h">Selected context</text>
+    <text x="1220" y="292" class="b">Only justified full instructions</text>
+    <text x="1220" y="320" class="b">Conflicts resolved by evidence</text>
+    <text x="1220" y="345" class="tiny">Loading is advisory, not authority</text>
+
+    <path d="M1345 360 L1345 420" class="line"/>
+    <rect x="1190" y="425" width="310" height="145" rx="18" fill="#182c3c"/>
+    <circle cx="1225" cy="460" r="17" fill="#ff8d70"/><text x="1220" y="466" class="num">5</text>
+    <text x="1255" y="467" class="h">Authorized action</text>
+    <text x="1220" y="507" class="b">Plan · implement · review</text>
+    <text x="1220" y="535" class="b">External changes stay gated</text>
+
+    <path d="M1345 570 L1345 630" class="line"/>
+    <rect x="1190" y="635" width="310" height="145" rx="18" fill="#17342d" stroke="#35d0ba"/>
+    <circle cx="1225" cy="670" r="17" fill="url(#cyan)"/><text x="1220" y="676" class="num">6</text>
+    <text x="1255" y="677" class="h">Verified outcome</text>
+    <text x="1220" y="717" class="b">Tests · build · observable result</text>
+    <text x="1220" y="745" class="b">Evidence before completion</text>
+  </g>
+
+  <rect x="60" y="875" width="1480" height="55" rx="16" fill="#0b1b29" stroke="#31536b"/>
+  <text x="90" y="909" class="b">Trigger rule: explicit choice OR one strong structural cue OR two independent weak cue classes − negative signals.</text>
+</svg>
