@@ -1,0 +1,284 @@
+{
+  "runtime": "v24.19.0",
+  "sourceHashes": {
+    "case-a.jsonl": "1c6919fc28bbfa18c73549bdbc6e2e8f6c4e5c613638210a41cf16d09698597a",
+    "case-b.mjs": "25e4a8065e1370254489a11b13be04c45e5550c257bd03e44dbdb3259624a541",
+    "case-c.json": "26c8846b509837244d75f417939a7c409413b5c332de402e92848696369d658e"
+  },
+  "checks": [
+    {
+      "name": "A: ordinary JSON.parse drops the first duplicate record value",
+      "result": "pass"
+    },
+    {
+      "name": "A: synthetic last-key-wins application reproduces supplied after-state",
+      "result": "pass"
+    },
+    {
+      "name": "B: original rejects both supplied replacement calls, without state changes",
+      "result": "pass"
+    },
+    {
+      "name": "B: fixed sequential replay applies both corrections and preserves other facts",
+      "result": "pass"
+    },
+    {
+      "name": "B: several replacements at capacity are permitted and preserve insertion order",
+      "result": "pass"
+    },
+    {
+      "name": "B: a fifth distinct ID is rejected without mutation or revision advance",
+      "result": "pass"
+    },
+    {
+      "name": "B: over-capacity mixed update/addition is rejected atomically",
+      "result": "pass"
+    },
+    {
+      "name": "B: adding a fourth distinct item below capacity still works",
+      "result": "pass"
+    },
+    {
+      "name": "B: replacement plus addition uses final distinct count",
+      "result": "pass"
+    },
+    {
+      "name": "B: repeated IDs in item array retain the existing Map last-write behavior",
+      "result": "pass"
+    },
+    {
+      "name": "B: unchanged empty-patch success and revision semantics are retained",
+      "result": "pass"
+    },
+    {
+      "name": "B: a batch of five distinct additions to an empty state remains rejected",
+      "result": "pass"
+    },
+    {
+      "name": "All three original input files remain byte-for-byte unchanged",
+      "result": "pass"
+    }
+  ],
+  "a": {
+    "rawArguments": "{\"record\":{\"facts\":[{\"id\":\"f4\",\"text\":\"预算 24000\"}],\"gaps\":[\"付款日期待确认\"]},\"record\":{\"constraints\":[\"不做文件\"]}}",
+    "parsedArguments": {
+      "record": {
+        "constraints": [
+          "不做文件"
+        ]
+      }
+    },
+    "syntheticAfter": {
+      "revision": 9,
+      "facts": [
+        {
+          "id": "f4",
+          "text": "预算 18000"
+        }
+      ],
+      "gaps": [],
+      "constraints": [
+        "不做文件"
+      ]
+    },
+    "observedAfter": {
+      "revision": 9,
+      "facts": [
+        {
+          "id": "f4",
+          "text": "预算 18000"
+        }
+      ],
+      "gaps": [],
+      "constraints": [
+        "不做文件"
+      ]
+    },
+    "limitation": "Synthetic JSON.parse replay; actual product parser, adapter, and storage implementation are absent. Regex above checks only this saved fixture and is not a duplicate-key validator."
+  },
+  "b": {
+    "original": [
+      {
+        "patch": {
+          "items": [
+            {
+              "id": "c",
+              "text": "budget 750"
+            }
+          ]
+        },
+        "receipt": {
+          "ok": false,
+          "error": "Invalid items",
+          "state": {
+            "revision": 5,
+            "items": [
+              {
+                "id": "a",
+                "text": "delivery Tuesday"
+              },
+              {
+                "id": "b",
+                "text": "owner Mei"
+              },
+              {
+                "id": "c",
+                "text": "budget 600"
+              },
+              {
+                "id": "d",
+                "text": "quantity 9"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "patch": {
+          "items": [
+            {
+              "id": "c",
+              "text": "budget 750 confirmed"
+            }
+          ]
+        },
+        "receipt": {
+          "ok": false,
+          "error": "Invalid items",
+          "state": {
+            "revision": 5,
+            "items": [
+              {
+                "id": "a",
+                "text": "delivery Tuesday"
+              },
+              {
+                "id": "b",
+                "text": "owner Mei"
+              },
+              {
+                "id": "c",
+                "text": "budget 600"
+              },
+              {
+                "id": "d",
+                "text": "quantity 9"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "fixed": [
+      {
+        "patch": {
+          "items": [
+            {
+              "id": "c",
+              "text": "budget 750"
+            }
+          ]
+        },
+        "receipt": {
+          "ok": true,
+          "state": {
+            "revision": 6,
+            "items": [
+              {
+                "id": "a",
+                "text": "delivery Tuesday"
+              },
+              {
+                "id": "b",
+                "text": "owner Mei"
+              },
+              {
+                "id": "c",
+                "text": "budget 750"
+              },
+              {
+                "id": "d",
+                "text": "quantity 9"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "patch": {
+          "items": [
+            {
+              "id": "c",
+              "text": "budget 750 confirmed"
+            }
+          ]
+        },
+        "receipt": {
+          "ok": true,
+          "state": {
+            "revision": 7,
+            "items": [
+              {
+                "id": "a",
+                "text": "delivery Tuesday"
+              },
+              {
+                "id": "b",
+                "text": "owner Mei"
+              },
+              {
+                "id": "c",
+                "text": "budget 750 confirmed"
+              },
+              {
+                "id": "d",
+                "text": "quantity 9"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "noOp": {
+      "receipt": {
+        "ok": true,
+        "state": {
+          "revision": 6,
+          "items": [
+            {
+              "id": "a",
+              "text": "delivery Tuesday"
+            },
+            {
+              "id": "b",
+              "text": "owner Mei"
+            },
+            {
+              "id": "c",
+              "text": "budget 600"
+            },
+            {
+              "id": "d",
+              "text": "quantity 9"
+            }
+          ]
+        }
+      },
+      "note": "Preserved legacy no-op success, not evidence of a fact change."
+    }
+  },
+  "c": {
+    "baselineCompletionRate": 0.875,
+    "candidateCompletionRate": 0.8888888888888888,
+    "totalInputTokenChangePercent": -19.23076923076923,
+    "reasoningTokenChangePercent": 30.000000000000004,
+    "successfulMedianChangePercent": 13.114754098360649,
+    "requestCountChangePercent": 16.666666666666675,
+    "limitation": "Unpaired aggregates from different afternoons; descriptive calculations only, no causal or per-task improvement claim."
+  },
+  "summary": {
+    "passed": 13,
+    "failed": 0,
+    "externalModelCalls": 0
+  }
+}

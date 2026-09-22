@@ -19,3 +19,7 @@ The user's previous local `_kernel` installation recorded a private-source path 
 ## `vercel-labs/agent-skills`
 
 The repository was reviewed at commit `063bee94c3f4df8453406c830b0a7df0f2860278`. It had no top-level license file at review time. No uniquely authored body from that repository is copied here. Similar capability areas are implemented as original modules under `capabilities/original/`.
+
+## Model-aware agent design research
+
+The model-aware agent design module is an original synthesis, not a vendored skill. Its [source notes](plugins/myai-engineering-skills/capabilities/original/model-aware-agent-design/references/sources.md) identify public research, first-party engineering guidance, and community skills that informed the design, including their limitations. No third-party skill prose, private product traces, or upstream code is redistributed in this module.

@@ -11,7 +11,7 @@ The distribution is deliberately **complete at rest and sparse in context**: eve
 - A compact, clean-room engineering kernel: methods, doctrine, character, loop engineering, frontend, backend, ML, hardware, and security.
 - A routing skill that combines prompt, file, dependency, import, and negative signals.
 - The 35 skills from Vercel's official `vercel/vercel-plugin`, pinned to a reviewed commit and retained under Apache-2.0.
-- Original capability modules for mobile frontend, WeChat Mini Programs, web interface quality, React composition, React transitions, technical writing, and Vercel optimization.
+- Original capability modules for mobile frontend, WeChat Mini Programs, web interface quality, React composition, React transitions, technical writing, Vercel optimization, and [model-aware agent design](plugins/myai-engineering-skills/capabilities/original/model-aware-agent-design/SKILL.md).
 - Positive and negative routing tests, including ContractAgent-style mixed web/mobile scenarios.
 
 ## Loading model

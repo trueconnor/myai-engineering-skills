@@ -15,3 +15,5 @@ Define the decision the model supports and the cost of being wrong.
 - Prefer a single agent with explicit tools until genuinely independent roles or context boundaries justify multiple agents.
 
 During exploration, test a small representative set with inspected traces. Before release, build an evaluation set from real failure modes, measure task-level outcomes, test adversarial and abstention cases, and monitor drift, cost, and latency.
+
+For recurring tool-call failures, model-specific harness behavior, or adapting an agent to its model, load [model-aware agent design](../../capabilities/original/model-aware-agent-design/SKILL.md). It covers trace diagnosis, interface changes and outcome-based comparisons; generic AI work does not require it.

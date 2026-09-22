@@ -124,6 +124,24 @@
         "noneOf": ["aws cost", "cloudflare cost", "heroku cost"]
       },
       "complements": ["vercel-cli"]
+    },
+    "model-aware-agent-design": {
+      "source": "original",
+      "summary": "Adapt agent tools, context and execution to observed model behavior using trace diagnosis and controlled outcome checks.",
+      "bodyPath": "capabilities/original/model-aware-agent-design/SKILL.md",
+      "priority": 9,
+      "threshold": 7,
+      "taskScoped": true,
+      "pathPatterns": [],
+      "dependencySignals": [],
+      "importPatterns": [],
+      "promptSignals": {
+        "phrases": ["model-aware-agent-design", "model-aware agent", "model-specific harness", "model-specific tool", "agent harness evaluation", "agent tool schema", "tool calling failures", "tool-call failures", "模型行为诊断", "适应模型", "适配模型", "连续多步工具调用", "工具调用反复失败"],
+        "allOf": [["agent", "tool", "retries"], ["agent", "tool", "repeated"], ["agent", "tool", "malformed"], ["agent", "tool", "contract"], ["agent", "trace", "fail"], ["模型", "工具", "失败"], ["模型", "工具", "重复"], ["模型", "工具", "试错"], ["模型", "推理", "速度", "agent"], ["agent", "latency", "context"], ["agent", "模型", "评估"], ["agent", "模型特点"], ["agent", "模型特征"], ["智能体", "模型特点"], ["智能体", "模型特征"]],
+        "anyOf": ["工具调用", "harness", "tool calling", "trace"],
+        "noneOf": ["工具调用统计看板", "tool-call dashboard", "only train model weights", "仅训练模型权重", "only troubleshoot http 429"]
+      },
+      "complements": ["methods", "ml"]
     }
   }
 }

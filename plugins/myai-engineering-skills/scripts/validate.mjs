@@ -27,6 +27,10 @@ const catalog = readJson(path.join(pluginRoot, 'capabilities/catalog.json'));
 for (const [id, entry] of Object.entries(catalog.capabilities)) {
   assert(fs.existsSync(path.join(pluginRoot, entry.bodyPath)), `missing catalog body: ${id} -> ${entry.bodyPath}`);
   assert((entry.promptSignals?.noneOf?.length ?? 0) > 0, `missing negative signals: ${id}`);
+  if (entry.taskScoped !== undefined) {
+    assert(typeof entry.taskScoped === 'boolean', `taskScoped must be boolean: ${id}`);
+    assert((entry.promptSignals?.phrases?.length ?? 0) + (entry.promptSignals?.allOf?.length ?? 0) > 0, `missing strong task cues: ${id}`);
+  }
 }
 
 const upstream = readJson(path.join(pluginRoot, 'capabilities/vercel/UPSTREAM.json'));

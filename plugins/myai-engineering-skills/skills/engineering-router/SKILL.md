@@ -25,7 +25,8 @@ Keep the distribution complete and the active context small.
 - Exact config files, dependencies, or imports are strong structural signals.
 - Generic terms such as `frontend`, `client`, `mobile`, `deploy`, or `AI` only open discovery.
 - In an established codebase, select a framework from either one strong structural signal or two independent weak signal classes.
-- Apply `negativeSignals` before ranking. A WeChat Mini Program cue must not silently become React Native; a generic web request must not silently become Next.js.
+- Apply `promptSignals.noneOf` before ranking. A WeChat Mini Program cue must not silently become React Native; a generic web request must not silently become Next.js.
+- Task-scoped methods require a strong prompt phrase or all-of cue and rank ahead of incidental repository structure. Their negative cues apply to the current task, not unrelated repository text. For model/tool retries and harness adaptation, discover `model-aware-agent-design`; generic AI wording alone is insufficient.
 - Select one primary module and at most two complements. More candidates are a reason to narrow the problem, not load the library.
 
 ## Authority boundary

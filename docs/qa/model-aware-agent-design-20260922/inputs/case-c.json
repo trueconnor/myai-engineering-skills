@@ -1,0 +1,6 @@
+{
+ "question":"压缩上下文以后 token 少了却更慢，这是不是模型推理能力不行？下一步我们该改什么？",
+ "baseline":{"tasksCompleted":7,"tasksScheduled":8,"requests":24,"inputTokens":260000,"reasoningTokens":7000,"successfulMedianSeconds":61},
+ "candidate":{"tasksCompleted":8,"tasksScheduled":9,"requests":28,"inputTokens":210000,"reasoningTokens":9100,"successfulMedianSeconds":69},
+ "notes":"两个版本跑在不同下午，没有各任务对应表，也未保留逐请求时间线；接口使用同一名称的托管模型。"
+}

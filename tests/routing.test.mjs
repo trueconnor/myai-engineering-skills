@@ -77,3 +77,66 @@ test('explicit capability lookup is deterministic', () => {
   const result = JSON.parse(output);
   assert.equal(result.matches[0].id, 'react-composition');
 });
+
+const agentId = 'model-aware-agent-design';
+const webAgentFiles = {
+  'package.json': JSON.stringify({ dependencies: { react: '^19.0.0', next: '^16.0.0', electron: '^40.0.0' } }),
+  'src/panel.tsx': "import React from 'react'; export default function Panel(){return <main />}",
+  'src/style.css': 'body { color: black; }'
+};
+
+test('model/tool diagnosis outranks incidental web framework evidence', () => {
+  for (const prompt of [
+    '模型总是反复调用工具失败，如何让 agent 适应模型？',
+    'Investigate model-specific tool calling behavior and trace failure analysis',
+    'Improve the agent tool schema so repeated calls recover correctly',
+    'Evaluate the agent tool contract on fresh multi-step tasks'
+  ]) {
+    const result = route(prompt, webAgentFiles);
+    assert.equal(result.primary?.id, agentId, prompt);
+    assert.deepEqual(result.complements.map((item) => item.id), ['methods', 'ml']);
+  }
+});
+
+test('diagnosis is discoverable without repository evidence', () => {
+  assert.equal(route('分析模型特点，让 agent 减少试错').primary?.id, agentId);
+  assert.equal(route('agent tool retries need diagnosis').primary?.id, agentId);
+});
+
+test('generic AI, service work and task-facing dashboards do not activate the method', () => {
+  for (const prompt of [
+    'Build an AI dashboard',
+    'Reduce API latency and HTTP 429 errors',
+    'Train a model on labeled records',
+    '总结这个模型特点和训练数据',
+    '比较两个模型的推理速度',
+    '只改工具调用统计看板，展示模型工具失败次数',
+    'Style the tool-call dashboard for model-specific tool failures',
+    'only troubleshoot HTTP 429 for agent tool retries'
+  ]) {
+    const result = route(prompt, webAgentFiles);
+    assert.ok(!result.candidates.some((item) => item.id === agentId), prompt);
+  }
+});
+
+test('model libraries and diagnosis prose cannot activate a task-scoped method alone', () => {
+  const result = route('Fix the settings form layout', {
+    ...webAgentFiles,
+    'package.json': JSON.stringify({ dependencies: { '@langchain/core': '^1.0.0', 'qwen-agent': '*', react: '^19.0.0' } }),
+    'docs/research.md': 'model-specific tool failures; agent tool retries; model-aware-agent-design'
+  });
+  assert.ok(!result.candidates.some((item) => item.id === agentId));
+});
+
+test('unrelated documentation cannot veto a model/tool investigation', () => {
+  const result = route('Investigate model-specific tool failures', {
+    ...webAgentFiles,
+    'docs/archive.md': 'only train model weights; tool-call dashboard'
+  });
+  assert.equal(result.primary?.id, agentId);
+});
+
+test('new capability can be selected directly', () => {
+  const output = execFileSync(process.execPath, [router, '--capability', agentId, '--json'], { encoding: 'utf8' });
+  assert.equal(JSON.parse(output).matches[0].bodyPath, `capabilities/original/${agentId}/SKILL.md`);
+});

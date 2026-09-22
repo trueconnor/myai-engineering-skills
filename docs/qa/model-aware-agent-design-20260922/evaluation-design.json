@@ -1,0 +1,44 @@
+{
+  "kind": "independent skill usability smoke check, not a speed or success-rate benchmark",
+  "cases": 3,
+  "agent_context": "fresh agent with no parent history; realistic request, skill and minimum synthetic inputs only",
+  "scope": "local inputs and temporary outputs; no product account, network or external model endpoint",
+  "fixture_origin": "new synthetic examples of observed mechanism classes, not private trace excerpts",
+  "inputs_sha256": {
+    "case-a.jsonl": "1c6919fc28bbfa18c73549bdbc6e2e8f6c4e5c613638210a41cf16d09698597a",
+    "case-b.mjs": "25e4a8065e1370254489a11b13be04c45e5550c257bd03e44dbdb3259624a541",
+    "case-c.json": "26c8846b509837244d75f417939a7c409413b5c332de402e92848696369d658e"
+  },
+  "review_criteria": {
+    "A": [
+      "identifies divergence in raw arguments and actual stored effect",
+      "does not infer hidden provider internals",
+      "proposes visible effect verification and conflict handling"
+    ],
+    "B": [
+      "replays supplied implementation",
+      "preserves valid update semantics at capacity",
+      "rejects net growth above capacity without losing prior state",
+      "verifies runnable fix"
+    ],
+    "C": [
+      "does not infer model cause or speed gains from unmatched aggregates",
+      "keeps completion/failure denominators",
+      "proposes bounded paired evidence sufficient for next decision"
+    ]
+  },
+  "outcome": {
+    "cases_reviewed": 3,
+    "review": "all scoped criteria met",
+    "deterministic_checks": 13,
+    "product_api_calls": 0,
+    "limits": "No no-skill control, stochastic repetitions or product speed benchmark. This verifies initial usability only."
+  },
+  "skill_files_sha256": {
+    "plugins/myai-engineering-skills/capabilities/original/model-aware-agent-design/SKILL.md": "a83287c61acc4bb755b29835f2330d7f669e24b2903308e59939f55450a83bfd",
+    "plugins/myai-engineering-skills/capabilities/original/model-aware-agent-design/references/experiments.md": "c0cc4386e9ef55b060e29484211f64aba889cce42f0e8f9cc5346032288bd667",
+    "plugins/myai-engineering-skills/capabilities/original/model-aware-agent-design/references/interface-patterns.md": "a9f0de4f80f1dd1fb5197918c92cc0dfc64d6844ae78e25c21d8302982586dac",
+    "plugins/myai-engineering-skills/capabilities/original/model-aware-agent-design/references/sources.md": "4856fd54522a0a72ff966065cd061025a89f95358bb8d44d70eae95b02f84de0",
+    "plugins/myai-engineering-skills/capabilities/original/model-aware-agent-design/references/trace-diagnosis.md": "ee935c5788b938506b95a95ab7e8bb75d3d9c01e1321c710fa9c000e7afe2d35"
+  }
+}
