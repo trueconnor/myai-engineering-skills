@@ -142,7 +142,7 @@ function route(entries, context) {
     if (complements.length === 2) break;
     const candidate = entries[id];
     if (candidate) complements.push({ id, entry: candidate, score: null, evidence: ['declared complement'] });
-    else if (['frontend', 'backend', 'methods', 'security', 'ml'].includes(id)) {
+    else if (['frontend', 'backend', 'methods', 'security'].includes(id)) {
       complements.push({ id, entry: { source: 'kernel', bodyPath: `skills/${id}/SKILL.md`, summary: `${id} kernel guidance` }, score: null, evidence: ['declared kernel complement'] });
     }
   }

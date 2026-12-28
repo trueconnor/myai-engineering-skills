@@ -54,13 +54,13 @@
 
   <g filter="url(#shadow)">
     <rect x="525" y="160" width="520" height="670" rx="24" fill="#0c1d2c" stroke="#2b6680" stroke-width="2"/>
-    <text x="565" y="210" class="h">14 installed skills</text>
-    <text x="565" y="240" class="sub">10 native entries and 4 on-demand specialists</text>
+    <text x="565" y="210" class="h">13 installed skills</text>
+    <text x="565" y="240" class="sub">9 native entries and 4 on-demand specialists</text>
 
     <rect x="565" y="280" width="440" height="130" rx="18" fill="#12352f" stroke="#35d0ba"/>
-    <text x="595" y="320" class="h">Kernel · 9 native skills</text>
+    <text x="595" y="320" class="h">Kernel · 8 native skills</text>
     <text x="595" y="354" class="b">methods · doctrine · character · loop</text>
-    <text x="595" y="382" class="b">frontend · backend · ML · hardware · security</text>
+    <text x="595" y="382" class="b">frontend · backend · hardware · security</text>
 
     <rect x="565" y="445" width="440" height="130" rx="18" fill="#152f4a" stroke="#53a7ff"/>
     <text x="595" y="485" class="h">Engineering router · 1 native skill</text>

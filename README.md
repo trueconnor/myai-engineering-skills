@@ -2,20 +2,20 @@
 
 An opinionated engineering skill system for Codex and other Agent Skills-compatible coding agents.
 
-The plugin ships **14 skills**. Codex discovers ten native entries and loads four additional specialists on demand.
+The plugin ships **13 skills**. Codex discovers nine native entries and loads four additional specialists on demand.
 
 ![Skill architecture](docs/skill-architecture.svg)
 
 ## What ships
 
-- A compact, clean-room engineering kernel: methods, doctrine, character, loop engineering, frontend, backend, ML, hardware, and security.
+- The eight core skills cover methods, doctrine, character, loop engineering, frontend, backend, hardware, and security.
 - A routing skill that combines prompt, file, dependency, import, and negative signals.
 - Four original specialist modules for mobile frontend, web interface quality, React composition, and React transitions.
 - Positive and negative routing tests, including ContractAgent-style mixed web/mobile scenarios.
 
 ## Loading model
 
-1. **Discovery:** Codex sees only short descriptions for the ten native entry skills.
+1. **Discovery:** Codex sees only short descriptions for the nine native entry skills.
 2. **Routing:** `engineering-router` scores observable cues and returns one primary module plus at most two complements.
 3. **Use:** the agent reads only the selected module bodies and any directly linked references.
 4. **Action:** reading guidance never grants permission to deploy, publish, delete, or modify an external system.

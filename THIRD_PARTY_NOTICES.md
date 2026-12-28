@@ -2,7 +2,7 @@
 
 ## Local `_kernel` provenance
 
-The user's previous local `_kernel` installation recorded a private-source path and commit but did not retain a public repository or license. Its text is **not redistributed** here. The nine native kernel entries in this repository are an original, clean-room implementation of the desired capability boundaries and operating behavior.
+The user's previous local `_kernel` installation recorded a private-source path and commit but did not retain a public repository or license. Its text is **not redistributed** here. The eight native kernel entries in this repository are an original, clean-room implementation of the desired capability boundaries and operating behavior.
 
 ## `vercel-labs/agent-skills`
 

@@ -33,7 +33,7 @@ flowchart LR
     I --> V[Verify observable outcome]
 
     subgraph Distribution[Complete installed distribution]
-      K0[9 clean-room kernel skills]
+      K0[8 clean-room kernel skills]
       R0[1 engineering router]
       M0[4 original specialist modules]
     end
@@ -46,7 +46,7 @@ flowchart LR
 | Layer | Always present | Enters context when | Purpose |
 |---|---:|---|---|
 | Distribution | Yes | Never by itself | Complete, versioned capability inventory |
-| Native entry metadata | Yes | Session skill discovery | Ten concise descriptions within the catalog budget |
+| Native entry metadata | Yes | Session skill discovery | Nine concise descriptions within the catalog budget |
 | Router | On engineering work or explicit invocation | Broad engineering cue | Reconcile prompt and repository evidence |
 | Kernel body | By native match | Its engineering decision is material | Stable judgment and delivery behavior |
 | Specialist body | No | Score meets its threshold | Framework/domain-specific instructions |
@@ -80,11 +80,11 @@ Signals are additive and negative signals veto accidental matches.
 ```text
 plugins/myai-engineering-skills/
 ├── .codex-plugin/plugin.json
-├── skills/                         # ten native, low-metadata entry points
+├── skills/                         # nine native, low-metadata entry points
 │   ├── engineering-router/
 │   ├── methods/
 │   ├── doctrine/
-│   └── ... seven more kernel skills
+│   └── ... six more kernel skills
 ├── capabilities/
 │   ├── catalog.json                # normalized trigger registry
 │   └── original/                   # four specialist modules
