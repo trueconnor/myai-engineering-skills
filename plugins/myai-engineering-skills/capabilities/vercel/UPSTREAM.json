@@ -1,9 +1,0 @@
-{
-  "project": "vercel/vercel-plugin",
-  "source": "https://github.com/vercel/vercel-plugin",
-  "commit": "358400ace0bc12928f0d402184dae60973a3e95e",
-  "retrievedAt": "2026-09-08",
-  "license": "Apache-2.0",
-  "skillCount": 35,
-  "layout": "Each immediate child directory is an upstream skill. Files are retained as reviewed upstream content."
-}

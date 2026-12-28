@@ -58,12 +58,9 @@ function globRegex(glob) {
   return new RegExp(`^${source}$`, 'i');
 }
 
-function fileMatches(files, patterns = [], regexSources = []) {
+function fileMatches(files, patterns = []) {
   const globs = patterns.map(globRegex);
-  const regexes = regexSources.flatMap((source) => {
-    try { return [new RegExp(source, 'i')]; } catch { return []; }
-  });
-  return files.filter((file) => globs.some((re) => re.test(file)) || regexes.some((re) => re.test(file)));
+  return files.filter((file) => globs.some((re) => re.test(file)));
 }
 
 function readEvidence(root, files) {
@@ -111,38 +108,22 @@ function scoreEntry(id, entry, context) {
   const anyHits = (signals.anyOf ?? []).filter((item) => prompt.includes(String(item).toLowerCase())).slice(0, 2);
   if (anyHits.length) { score += anyHits.length * 2; evidence.push(`prompt terms:${anyHits.join(',')}`); }
 
-  const matches = fileMatches(context.files, entry.pathPatterns, entry.pathRegexSources);
+  const matches = fileMatches(context.files, entry.pathPatterns);
   if (matches.length) { score += 8; evidence.push(`paths:${matches.slice(0, 3).join(',')}`); }
 
   const deps = (entry.dependencySignals ?? []).filter((item) => context.dependencies.has(String(item).toLowerCase()));
   if (deps.length) { score += 9; evidence.push(`dependencies:${deps.slice(0, 3).join(',')}`); }
 
-  const imports = (entry.importPatterns ?? entry.importRegexSources ?? []).filter((item) => {
+  const imports = (entry.importPatterns ?? []).filter((item) => {
     try { return new RegExp(item, 'i').test(context.text); } catch { return context.text.includes(String(item).toLowerCase()); }
   });
   if (imports.length) { score += 7; evidence.push(`imports/content:${imports.slice(0, 2).join(',')}`); }
 
-  const aliases = [...(entry.retrieval?.aliases ?? []), ...(entry.retrieval?.intents ?? [])];
-  const alias = aliases.find((item) => prompt.includes(String(item).toLowerCase()));
-  if (alias) { score += 5; evidence.push(`retrieval:${alias}`); }
-
   return { id, entry, score, evidence, vetoed: false };
 }
 
-function loadEntries() {
-  const original = readJson(path.join(pluginRoot, 'capabilities/catalog.json')).capabilities;
-  const vercelManifest = readJson(path.join(pluginRoot, 'capabilities/vercel/skill-manifest.json'));
-  const vercel = Object.fromEntries(Object.entries(vercelManifest.skills).map(([id, value]) => [id, {
-    ...value,
-    source: 'vercel/vercel-plugin',
-    threshold: value.promptSignals?.minScore ?? 6,
-    bodyPath: `capabilities/vercel/${id}/SKILL.md`
-  }]));
-  return { ...vercel, ...original };
-}
-
 function threshold(entry) {
-  return Number(entry.threshold ?? entry.promptSignals?.minScore ?? 6);
+  return Number(entry.threshold ?? 6);
 }
 
 function route(entries, context) {
@@ -209,7 +190,7 @@ function main() {
     return;
   }
   const root = path.resolve(args.root);
-  const entries = loadEntries();
+  const entries = readJson(path.join(pluginRoot, 'capabilities/catalog.json')).capabilities;
   if (args.capability) {
     const exact = entries[args.capability];
     const matches = exact ? [args.capability] : Object.keys(entries).filter((id) => id.includes(args.capability));

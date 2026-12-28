@@ -55,7 +55,7 @@
         "anyOf": ["react", "component", "props", "组件"],
         "noneOf": ["vue component", "svelte component", "web component only"]
       },
-      "complements": ["react-best-practices"]
+      "complements": []
     },
     "react-transitions": {
       "source": "original",
@@ -73,23 +73,6 @@
         "noneOf": ["react native reanimated", "flutter animation"]
       },
       "complements": ["frontend"]
-    },
-    "vercel-optimization": {
-      "source": "original",
-      "summary": "Evidence-led Vercel cost, latency, reliability and build optimization.",
-      "bodyPath": "capabilities/original/vercel-optimization/SKILL.md",
-      "priority": 8,
-      "threshold": 7,
-      "pathPatterns": ["vercel.json", "vercel.ts", ".vercel/**"],
-      "dependencySignals": ["next", "@vercel/functions", "@vercel/analytics"],
-      "importPatterns": ["@vercel/", "next/cache"],
-      "promptSignals": {
-        "phrases": ["reduce vercel cost", "optimize vercel", "vercel function usage", "vercel bill", "降低 vercel 成本", "优化 vercel"],
-        "allOf": [["vercel", "cost"], ["vercel", "performance"], ["vercel", "billing"]],
-        "anyOf": ["vercel", "latency", "cost", "billing", "缓存", "成本"],
-        "noneOf": ["aws cost", "cloudflare cost", "heroku cost"]
-      },
-      "complements": ["vercel-cli"]
     }
   }
 }

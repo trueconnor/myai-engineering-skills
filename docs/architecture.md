@@ -34,8 +34,8 @@ flowchart LR
 
     subgraph Distribution[Complete installed distribution]
       K0[9 clean-room kernel skills]
-      V0[35 pinned Vercel skills]
-      M0[5 original specialist modules]
+      R0[1 engineering router]
+      M0[4 original specialist modules]
     end
 
     Distribution -. metadata and bodies .-> E
@@ -68,10 +68,11 @@ Signals are additive and negative signals veto accidental matches.
 
 | Observed cues | Selected modules | Explicitly not inferred |
 |---|---|---|
-| “销售端做微信小程序” without other framework evidence | kernel only | React Native, Expo, Vercel deployment |
-| “监管端 Web，之后可能 Electron” | `web-interface-quality` + `frontend`; Electron remains a candidate | Next.js until dependencies/files say so |
+| “销售端做微信小程序” without other framework evidence | kernel only | React Native, Expo |
+| “监管端先做 Web，未来可能考虑 Electron；请审查界面体验” | `web-interface-quality` + `frontend` | Electron |
 | `expo` dependency + React Native imports | `mobile-frontend` + `frontend` | Next.js |
-| `next` dependency + `app/**/page.tsx` | Vercel `nextjs` + `react-best-practices` | Mobile framework |
+| “Design compound components for React” in an empty project | `react-composition` | Mobile framework |
+| “Add a shared element transition” in an empty project | `react-transitions` + `frontend` | Mobile framework |
 | “客户端” with no technical evidence | kernel discovery only; ask or inspect | Any particular client technology |
 
 ## Repository layout
@@ -86,8 +87,7 @@ plugins/myai-engineering-skills/
 │   └── ... seven more kernel skills
 ├── capabilities/
 │   ├── catalog.json                # normalized trigger registry
-│   ├── original/                   # original specialist modules
-│   └── vercel/                     # pinned Apache-2.0 upstream bodies
+│   └── original/                   # four specialist modules
 └── scripts/
     ├── route.mjs                   # read-only deterministic router
     └── validate.mjs                # structure and catalog validation

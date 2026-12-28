@@ -51,25 +51,26 @@ test('Mini Program files alone leave framework selection to the kernel', () => {
   assert.equal(result.primary, null);
 });
 
-test('regulator web wording does not infer Next.js or Electron', () => {
+test('a web interface review selects the web specialist and frontend kernel', () => {
   const result = route('监管端先做 Web，未来可能考虑 Electron；请审查界面体验');
   assert.equal(result.primary.id, 'web-interface-quality');
-  assert.ok(!result.candidates.some((item) => item.id === 'nextjs'));
+  assert.equal(result.complements[0].id, 'frontend');
 });
 
-test('Next.js structural evidence activates official Vercel guidance', () => {
+test('a Next.js app routes only to the available web and React specialists', () => {
   const result = route('Implement the dashboard page', {
     'package.json': JSON.stringify({ dependencies: { next: '^16.0.0', react: '^19.0.0' } }),
     'app/dashboard/page.tsx': 'export default function Page(){ return <main /> }'
   });
-  assert.ok(result.candidates.some((item) => item.id === 'nextjs'));
+  assert.deepEqual(result.candidates.map((item) => item.id).sort(),
+    ['react-composition', 'react-transitions', 'web-interface-quality']);
+  assert.ok(result.candidates.every((item) => item.source === 'original'));
 });
 
-test('Vercel optimization needs Vercel-specific evidence', () => {
-  const generic = route('Reduce our AWS cost and latency');
-  assert.ok(!generic.candidates.some((item) => item.id === 'vercel-optimization'));
-  const specific = route('Reduce Vercel cost and function usage', { 'vercel.json': '{}' });
-  assert.equal(specific.primary.id, 'vercel-optimization');
+test('deployment configuration and hosting costs alone stay with the kernel', () => {
+  const result = route('Reduce Vercel cost and function usage', { 'vercel.json': '{}' });
+  assert.equal(result.primary, null);
+  assert.deepEqual(result.candidates, []);
 });
 
 test('explicit capability lookup is deterministic', () => {
@@ -83,9 +84,9 @@ test('a runbook request with an existing runbook stays with the kernel', () => {
   assert.equal(result.primary, null);
 });
 
-test('setup documentation still matches the upstream bootstrap rules', () => {
+test('setup documentation by itself leaves the router on the kernel', () => {
   const result = route('Write a runbook', { 'README.md': '# Example', 'docs/setup.md': '# Setup' });
-  assert.deepEqual(result.candidates.map((item) => item.id), ['bootstrap']);
+  assert.equal(result.primary, null);
 });
 
 test('tool retries alone do not select a specialist', () => {
@@ -93,6 +94,8 @@ test('tool retries alone do not select a specialist', () => {
 });
 
 test('React composition and transition prompts select their respective specialists', () => {
-  assert.equal(route('Design compound components for React').primary.id, 'react-composition');
+  const composition = route('Design compound components for React');
+  assert.equal(composition.primary.id, 'react-composition');
+  assert.deepEqual(composition.complements, []);
   assert.equal(route('Add a shared element transition').primary.id, 'react-transitions');
 });

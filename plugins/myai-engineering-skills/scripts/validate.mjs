@@ -24,6 +24,8 @@ for (const dir of nativeDirs) {
 }
 
 const catalog = readJson(path.join(pluginRoot, 'capabilities/catalog.json'));
+const specialistIds = Object.keys(catalog.capabilities);
+const available = new Set([...nativeDirs.map((dir) => dir.name), ...specialistIds]);
 const originalDirs = fs.readdirSync(path.join(pluginRoot, 'capabilities/original'), { withFileTypes: true });
 for (const dir of originalDirs.filter((item) => item.isDirectory())) {
   assert(Object.hasOwn(catalog.capabilities, dir.name), `unregistered specialist directory: ${dir.name}`);
@@ -31,18 +33,13 @@ for (const dir of originalDirs.filter((item) => item.isDirectory())) {
 for (const [id, entry] of Object.entries(catalog.capabilities)) {
   assert(fs.existsSync(path.join(pluginRoot, entry.bodyPath)), `missing catalog body: ${id} -> ${entry.bodyPath}`);
   assert((entry.promptSignals?.noneOf?.length ?? 0) > 0, `missing negative signals: ${id}`);
+  for (const other of entry.complements ?? []) {
+    assert(available.has(other), `unknown complement: ${id} -> ${other}`);
+  }
 }
-
-const upstream = readJson(path.join(pluginRoot, 'capabilities/vercel/UPSTREAM.json'));
-const manifest = readJson(path.join(pluginRoot, 'capabilities/vercel/skill-manifest.json'));
-assert(Object.keys(manifest.skills).length === upstream.skillCount, `Vercel count mismatch: expected ${upstream.skillCount}`);
-for (const id of Object.keys(manifest.skills)) {
-  assert(fs.existsSync(path.join(pluginRoot, 'capabilities/vercel', id, 'SKILL.md')), `missing Vercel skill: ${id}`);
-}
-assert(fs.existsSync(path.join(pluginRoot, 'capabilities/vercel/LICENSE')), 'missing retained Vercel license');
 
 if (failures.length) {
   failures.forEach((message) => console.error(`FAIL ${message}`));
   process.exit(1);
 }
-console.log(`OK plugin=${plugin.version} native=${nativeDirs.length} original=${Object.keys(catalog.capabilities).length} vercel=${Object.keys(manifest.skills).length}`);
+console.log(`OK plugin=${plugin.version} native=${nativeDirs.length} original=${specialistIds.length} total=${available.size}`);

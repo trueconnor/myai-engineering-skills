@@ -1,7 +1,7 @@
 {
   "name": "myai-engineering-skills",
-  "version": "0.2.0",
-  "description": "A cue-routed engineering skill system: a compact judgment kernel plus a lazily loaded Vercel and product-engineering capability library.",
+  "version": "0.3.0",
+  "description": "Engineering guidance with nine core skills, a router and four on-demand specialists for mobile, web and React development.",
   "author": {
     "name": "MyAI Engineering Skills contributors"
   },
@@ -15,7 +15,7 @@
     "capabilities": [
       "Stage-aware engineering judgment",
       "Evidence-based skill routing",
-      "Vercel, React and Next.js guidance",
+      "React component composition and transitions",
       "Web, mobile, backend, ML, hardware and security guidance"
     ],
     "defaultPrompt": "Inspect the task and project cues, load only the relevant engineering capabilities, and help me deliver the smallest verified outcome."

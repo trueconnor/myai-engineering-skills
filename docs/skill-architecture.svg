@@ -54,8 +54,8 @@
 
   <g filter="url(#shadow)">
     <rect x="525" y="160" width="520" height="670" rx="24" fill="#0c1d2c" stroke="#2b6680" stroke-width="2"/>
-    <text x="565" y="210" class="h">Complete installed distribution</text>
-    <text x="565" y="240" class="sub">Availability is not context injection</text>
+    <text x="565" y="210" class="h">14 installed skills</text>
+    <text x="565" y="240" class="sub">10 native entries and 4 on-demand specialists</text>
 
     <rect x="565" y="280" width="440" height="130" rx="18" fill="#12352f" stroke="#35d0ba"/>
     <text x="595" y="320" class="h">Kernel · 9 native skills</text>
@@ -63,15 +63,14 @@
     <text x="595" y="382" class="b">frontend · backend · ML · hardware · security</text>
 
     <rect x="565" y="445" width="440" height="130" rx="18" fill="#152f4a" stroke="#53a7ff"/>
-    <text x="595" y="485" class="h">Vercel · 35 pinned skills</text>
-    <text x="595" y="519" class="b">Next.js · React · AI SDK · deployment</text>
-    <text x="595" y="547" class="b">functions · caching · storage · workflow · …</text>
+    <text x="595" y="485" class="h">Engineering router · 1 native skill</text>
+    <text x="595" y="519" class="b">Scores task and project evidence</text>
+    <text x="595" y="547" class="b">Selects relevant specialists on demand</text>
 
     <rect x="565" y="610" width="440" height="155" rx="18" fill="#3a3020" stroke="#f6c85f"/>
-    <text x="595" y="650" class="h">Original specialist modules · 5</text>
-    <text x="595" y="684" class="b">mobile frontend · web interface quality</text>
-    <text x="595" y="712" class="b">React composition · React transitions</text>
-    <text x="595" y="740" class="b">Vercel optimization</text>
+    <text x="595" y="655" class="h">Original specialist modules · 4</text>
+    <text x="595" y="692" class="b">Mobile frontend · Web interface quality</text>
+    <text x="595" y="722" class="b">React composition · React transitions</text>
   </g>
 
   <path d="M1045 485 C1100 485 1100 485 1150 485" class="line"/>

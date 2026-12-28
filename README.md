@@ -2,7 +2,7 @@
 
 An opinionated engineering skill system for Codex and other Agent Skills-compatible coding agents.
 
-The distribution is deliberately **complete at rest and sparse in context**: every accepted capability ships with the plugin, but an agent reads a specialist module only after the task, repository, dependency, or explicit user intent provides enough evidence.
+The plugin ships **14 skills**. Codex discovers ten native entries and loads four additional specialists on demand.
 
 ![Skill architecture](docs/skill-architecture.svg)
 
@@ -10,8 +10,7 @@ The distribution is deliberately **complete at rest and sparse in context**: eve
 
 - A compact, clean-room engineering kernel: methods, doctrine, character, loop engineering, frontend, backend, ML, hardware, and security.
 - A routing skill that combines prompt, file, dependency, import, and negative signals.
-- The 35 skills from Vercel's official `vercel/vercel-plugin`, pinned to a reviewed commit and retained under Apache-2.0.
-- Five original specialist modules for mobile frontend, web interface quality, React composition, React transitions, and Vercel optimization.
+- Four original specialist modules for mobile frontend, web interface quality, React composition, and React transitions.
 - Positive and negative routing tests, including ContractAgent-style mixed web/mobile scenarios.
 
 ## Loading model
@@ -58,8 +57,8 @@ node plugins/myai-engineering-skills/scripts/validate.mjs
 node --test tests/*.test.mjs
 ```
 
-Vercel updates are imported deliberately and pinned in [`UPSTREAM.json`](plugins/myai-engineering-skills/capabilities/vercel/UPSTREAM.json). The repository does not copy uniquely authored content from `vercel-labs/agent-skills` while that repository lacks a top-level license; corresponding ideas are implemented here from first principles.
+The [specialist catalog](plugins/myai-engineering-skills/capabilities/catalog.json) lists each module, its trigger signals and its complementary skills.
 
 ## License
 
-Original project content is Apache-2.0. Vendored Vercel content retains its upstream Apache-2.0 license and provenance; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This project is licensed under [Apache-2.0](LICENSE). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for source provenance.
