@@ -14,7 +14,7 @@ assert(plugin.name === 'myai-engineering-skills', 'plugin name is incorrect');
 assert(plugin.skills === './skills/', 'plugin skills path must remain ./skills/');
 
 const nativeDirs = fs.readdirSync(path.join(pluginRoot, 'skills'), { withFileTypes: true }).filter((item) => item.isDirectory());
-assert(nativeDirs.length === 9, `expected 9 native entry skills, found ${nativeDirs.length}`);
+assert(nativeDirs.length === 8, `expected 8 native entry skills, found ${nativeDirs.length}`);
 for (const dir of nativeDirs) {
   const file = path.join(pluginRoot, 'skills', dir.name, 'SKILL.md');
   assert(fs.existsSync(file), `missing native SKILL.md: ${dir.name}`);

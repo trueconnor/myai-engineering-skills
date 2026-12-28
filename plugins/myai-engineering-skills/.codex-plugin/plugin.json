@@ -1,7 +1,7 @@
 {
   "name": "myai-engineering-skills",
-  "version": "0.4.0",
-  "description": "Engineering guidance with eight core skills, a router and four on-demand specialists for mobile, web and React development.",
+  "version": "0.5.0",
+  "description": "Engineering guidance with seven core skills, a router and four on-demand specialists for mobile, web and React development.",
   "author": {
     "name": "MyAI Engineering Skills contributors"
   },
@@ -16,7 +16,7 @@
       "Stage-aware engineering judgment",
       "Evidence-based skill routing",
       "React component composition and transitions",
-      "Web, mobile, backend, hardware and security guidance"
+      "Web, mobile, backend and security guidance"
     ],
     "defaultPrompt": "Inspect the task and project cues, load only the relevant engineering capabilities, and help me deliver the smallest verified outcome."
   }
