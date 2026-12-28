@@ -35,7 +35,7 @@ flowchart LR
     subgraph Distribution[Complete installed distribution]
       K0[9 clean-room kernel skills]
       V0[35 pinned Vercel skills]
-      M0[8 original specialist modules]
+      M0[5 original specialist modules]
     end
 
     Distribution -. metadata and bodies .-> E
@@ -60,7 +60,6 @@ Signals are additive and negative signals veto accidental matches.
 - An explicit capability name or explicit greenfield framework choice is sufficient.
 - In an existing repository, a framework specialist normally needs either one strong structural signal or two independent weak signal classes.
 - Generic words such as “mobile,” “deploy,” or “frontend” open discovery but do not select a specific framework.
-- A module marked `taskScoped` requires a strong task phrase or all-of cue. It ranks before incidental structural matches; its negative cues examine the task only. This keeps an agent-tool diagnosis from becoming a frontend audit just because the repository contains React. Generic AI words, dependencies, or documentation alone do not activate it.
 - The router returns one primary module and no more than two complementary modules.
 - Security or release guidance does not activate merely because code exists; it needs a threat, trust-boundary, production, release, incident, or explicit audit cue.
 - Specialist loading is advisory. External writes, production deployments, account changes, and destructive actions remain separate decisions.
@@ -69,18 +68,11 @@ Signals are additive and negative signals veto accidental matches.
 
 | Observed cues | Selected modules | Explicitly not inferred |
 |---|---|---|
-| “销售端做微信小程序” | `wechat-mini-program-frontend` + `frontend` | React Native, Expo, Vercel deployment |
-| `app.json`, `project.config.json`, `miniprogramRoot` | `wechat-mini-program-frontend` | Generic web app |
+| “销售端做微信小程序” without other framework evidence | kernel only | React Native, Expo, Vercel deployment |
 | “监管端 Web，之后可能 Electron” | `web-interface-quality` + `frontend`; Electron remains a candidate | Next.js until dependencies/files say so |
-| `expo` dependency + `.tsx` screens | `mobile-frontend` + `frontend` | WeChat Mini Program |
+| `expo` dependency + React Native imports | `mobile-frontend` + `frontend` | Next.js |
 | `next` dependency + `app/**/page.tsx` | Vercel `nextjs` + `react-best-practices` | Mobile framework |
 | “客户端” with no technical evidence | kernel discovery only; ask or inspect | Any particular client technology |
-
-## Agent adaptation
-
-`model-aware-agent-design` is a specialist capability, reached through the router or the ML entry. Its compact body links diagnosis, experiment design, interface patterns and source notes only when needed. It does not add an eleventh native entry or inject diagnostic instructions into product conversations.
-
-Example: “模型总是反复调用工具失败，如何让 agent 适应模型？” selects this capability with methods and ML complements, even in a web application repository. “Build an AI dashboard” does not. The lexical router is a discovery aid; inspect the selected body against the actual task before applying it.
 
 ## Repository layout
 

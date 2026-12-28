@@ -94,26 +94,19 @@ function scoreEntry(id, entry, context) {
   const evidence = [];
   const prompt = context.prompt;
   const signals = normalizeSignals(entry);
-  // Task-scoped methods require a strong task cue; incidental repository text cannot select or veto them.
-  const negative = (signals.noneOf ?? []).find((item) => prompt.includes(String(item).toLowerCase()) || (!entry.taskScoped && context.text.includes(String(item).toLowerCase())));
+  const negative = (signals.noneOf ?? []).find((item) => prompt.includes(String(item).toLowerCase()) || context.text.includes(String(item).toLowerCase()));
   if (negative) return { id, entry, score: -Infinity, evidence: [`veto:${negative}`], vetoed: true };
 
   let score = 0;
   const phrase = (signals.phrases ?? []).find((item) => prompt.includes(String(item).toLowerCase()));
   if (phrase) { score += 9; evidence.push(`prompt phrase:${phrase}`); }
-  let taskMatch = Boolean(phrase);
 
   for (const group of signals.allOf ?? []) {
     if (group.every((item) => prompt.includes(String(item).toLowerCase()))) {
       score += 7;
-      taskMatch = true;
       evidence.push(`prompt all-of:${group.join('+')}`);
     }
   }
-
-  if (entry.taskScoped && !taskMatch) return { id, entry, score: 0, evidence: ['task cue required'], vetoed: false };
-
-  if (entry.taskScoped) evidence.push('task-scoped priority');
 
   const anyHits = (signals.anyOf ?? []).filter((item) => prompt.includes(String(item).toLowerCase())).slice(0, 2);
   if (anyHits.length) { score += anyHits.length * 2; evidence.push(`prompt terms:${anyHits.join(',')}`); }
@@ -152,15 +145,10 @@ function threshold(entry) {
   return Number(entry.threshold ?? entry.promptSignals?.minScore ?? 6);
 }
 
-function taskPriority(item) {
-  return Number(Boolean(item.entry.taskScoped && !item.vetoed && item.score >= threshold(item.entry)));
-}
-
 function route(entries, context) {
   const ranked = Object.entries(entries)
     .map(([id, entry]) => scoreEntry(id, entry, context))
-    .sort((a, b) => taskPriority(b) - taskPriority(a)
-      || b.score - a.score
+    .sort((a, b) => b.score - a.score
       || Number(b.entry.priority ?? 0) - Number(a.entry.priority ?? 0)
       || a.id.localeCompare(b.id));
   const qualified = ranked.filter((item) => !item.vetoed && item.score >= threshold(item.entry));

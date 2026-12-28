@@ -23,23 +23,6 @@
       },
       "complements": ["frontend"]
     },
-    "wechat-mini-program-frontend": {
-      "source": "original",
-      "summary": "WeChat Mini Program runtime, UI, packaging, privacy and review guidance.",
-      "bodyPath": "capabilities/original/wechat-mini-program-frontend/SKILL.md",
-      "priority": 9,
-      "threshold": 6,
-      "pathPatterns": ["project.config.json", "project.private.config.json", "miniprogram/**", "**/*.wxml", "**/*.wxss"],
-      "dependencySignals": ["miniprogram-api-typings", "@tarojs/taro", "wepy", "mpx"],
-      "importPatterns": ["miniprogramRoot", "wx.", "Component({", "Page({"],
-      "promptSignals": {
-        "phrases": ["微信小程序", "wechat mini program", "小程序端", "小程序客户端"],
-        "allOf": [["wechat", "mini"], ["微信", "小程序"]],
-        "anyOf": ["小程序", "wechat", "miniprogram"],
-        "noneOf": ["react native only", "expo only", "flutter only"]
-      },
-      "complements": ["frontend"]
-    },
     "web-interface-quality": {
       "source": "original",
       "summary": "Rendered web interface audit across accessibility, interaction, responsiveness and performance.",
@@ -91,23 +74,6 @@
       },
       "complements": ["frontend"]
     },
-    "technical-writing": {
-      "source": "original",
-      "summary": "Actionable engineering documentation and review.",
-      "bodyPath": "capabilities/original/technical-writing/SKILL.md",
-      "priority": 5,
-      "threshold": 6,
-      "pathPatterns": ["README.md", "docs/**", "**/*.md", "**/*.mdx"],
-      "dependencySignals": [],
-      "importPatterns": [],
-      "promptSignals": {
-        "phrases": ["review the docs", "write a runbook", "write an adr", "documentation audit", "编写文档", "审查文档", "写运行手册"],
-        "allOf": [["review", "documentation"], ["write", "guide"]],
-        "anyOf": ["docs", "documentation", "readme", "runbook", "文档"],
-        "noneOf": ["write code only", "只写代码"]
-      },
-      "complements": []
-    },
     "vercel-optimization": {
       "source": "original",
       "summary": "Evidence-led Vercel cost, latency, reliability and build optimization.",
@@ -124,24 +90,6 @@
         "noneOf": ["aws cost", "cloudflare cost", "heroku cost"]
       },
       "complements": ["vercel-cli"]
-    },
-    "model-aware-agent-design": {
-      "source": "original",
-      "summary": "Adapt agent tools, context and execution to observed model behavior using trace diagnosis and controlled outcome checks.",
-      "bodyPath": "capabilities/original/model-aware-agent-design/SKILL.md",
-      "priority": 9,
-      "threshold": 7,
-      "taskScoped": true,
-      "pathPatterns": [],
-      "dependencySignals": [],
-      "importPatterns": [],
-      "promptSignals": {
-        "phrases": ["model-aware-agent-design", "model-aware agent", "model-specific harness", "model-specific tool", "agent harness evaluation", "agent tool schema", "tool calling failures", "tool-call failures", "模型行为诊断", "适应模型", "适配模型", "连续多步工具调用", "工具调用反复失败"],
-        "allOf": [["agent", "tool", "retries"], ["agent", "tool", "repeated"], ["agent", "tool", "malformed"], ["agent", "tool", "contract"], ["agent", "trace", "fail"], ["模型", "工具", "失败"], ["模型", "工具", "重复"], ["模型", "工具", "试错"], ["模型", "推理", "速度", "agent"], ["agent", "latency", "context"], ["agent", "模型", "评估"], ["agent", "模型特点"], ["agent", "模型特征"], ["智能体", "模型特点"], ["智能体", "模型特征"]],
-        "anyOf": ["工具调用", "harness", "tool calling", "trace"],
-        "noneOf": ["工具调用统计看板", "tool-call dashboard", "only train model weights", "仅训练模型权重", "only troubleshoot http 429"]
-      },
-      "complements": ["methods", "ml"]
     }
   }
 }

@@ -68,10 +68,10 @@
     <text x="595" y="547" class="b">functions · caching · storage · workflow · …</text>
 
     <rect x="565" y="610" width="440" height="155" rx="18" fill="#3a3020" stroke="#f6c85f"/>
-    <text x="595" y="650" class="h">Original specialist modules · 8</text>
-    <text x="595" y="684" class="b">mobile · WeChat Mini Program · web quality</text>
-    <text x="595" y="712" class="b">React composition · transitions · writing</text>
-    <text x="595" y="740" class="b">Vercel optimization · model-aware agents</text>
+    <text x="595" y="650" class="h">Original specialist modules · 5</text>
+    <text x="595" y="684" class="b">mobile frontend · web interface quality</text>
+    <text x="595" y="712" class="b">React composition · React transitions</text>
+    <text x="595" y="740" class="b">Vercel optimization</text>
   </g>
 
   <path d="M1045 485 C1100 485 1100 485 1150 485" class="line"/>

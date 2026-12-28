@@ -22,9 +22,9 @@ function route(prompt, files = {}) {
   }
 }
 
-test('ContractAgent sales client routes to WeChat Mini Program, not React Native', () => {
-  const result = route('ContractAgent 的销售端做微信小程序，先设计核心页面');
-  assert.equal(result.primary.id, 'wechat-mini-program-frontend');
+test('a Mini Program request stays with the kernel even with mobile app wording', () => {
+  const result = route('ContractAgent 的移动端应用是微信小程序，先设计核心页面');
+  assert.equal(result.primary, null);
   assert.ok(!result.candidates.some((item) => item.id === 'mobile-frontend'));
 });
 
@@ -33,22 +33,22 @@ test('generic mobile wording discovers but does not invent a framework', () => {
   assert.equal(result.primary, null);
 });
 
-test('Expo evidence routes to mobile and never to Mini Program', () => {
+test('Expo evidence selects mobile with the frontend kernel', () => {
   const result = route('Implement the mobile account screen', {
     'package.json': JSON.stringify({ dependencies: { expo: '^55.0.0', 'react-native': '^0.83.0' } }),
     'src/screens/account.tsx': "import { View } from 'react-native';"
   });
   assert.equal(result.primary.id, 'mobile-frontend');
-  assert.ok(!result.candidates.some((item) => item.id === 'wechat-mini-program-frontend'));
+  assert.equal(result.complements[0].id, 'frontend');
 });
 
-test('Mini Program files are a strong structural signal', () => {
+test('Mini Program files alone leave framework selection to the kernel', () => {
   const result = route('实现销售客户端登录页', {
     'project.config.json': JSON.stringify({ miniprogramRoot: 'miniprogram/' }),
     'miniprogram/pages/login/index.wxml': '<view>Login</view>',
     'miniprogram/pages/login/index.js': 'Page({})'
   });
-  assert.equal(result.primary.id, 'wechat-mini-program-frontend');
+  assert.equal(result.primary, null);
 });
 
 test('regulator web wording does not infer Next.js or Electron', () => {
@@ -78,65 +78,21 @@ test('explicit capability lookup is deterministic', () => {
   assert.equal(result.matches[0].id, 'react-composition');
 });
 
-const agentId = 'model-aware-agent-design';
-const webAgentFiles = {
-  'package.json': JSON.stringify({ dependencies: { react: '^19.0.0', next: '^16.0.0', electron: '^40.0.0' } }),
-  'src/panel.tsx': "import React from 'react'; export default function Panel(){return <main />}",
-  'src/style.css': 'body { color: black; }'
-};
-
-test('model/tool diagnosis outranks incidental web framework evidence', () => {
-  for (const prompt of [
-    '模型总是反复调用工具失败，如何让 agent 适应模型？',
-    'Investigate model-specific tool calling behavior and trace failure analysis',
-    'Improve the agent tool schema so repeated calls recover correctly',
-    'Evaluate the agent tool contract on fresh multi-step tasks'
-  ]) {
-    const result = route(prompt, webAgentFiles);
-    assert.equal(result.primary?.id, agentId, prompt);
-    assert.deepEqual(result.complements.map((item) => item.id), ['methods', 'ml']);
-  }
+test('a runbook request with an existing runbook stays with the kernel', () => {
+  const result = route('Write a runbook', { 'docs/runbook.md': '# Operations' });
+  assert.equal(result.primary, null);
 });
 
-test('diagnosis is discoverable without repository evidence', () => {
-  assert.equal(route('分析模型特点，让 agent 减少试错').primary?.id, agentId);
-  assert.equal(route('agent tool retries need diagnosis').primary?.id, agentId);
+test('setup documentation still matches the upstream bootstrap rules', () => {
+  const result = route('Write a runbook', { 'README.md': '# Example', 'docs/setup.md': '# Setup' });
+  assert.deepEqual(result.candidates.map((item) => item.id), ['bootstrap']);
 });
 
-test('generic AI, service work and task-facing dashboards do not activate the method', () => {
-  for (const prompt of [
-    'Build an AI dashboard',
-    'Reduce API latency and HTTP 429 errors',
-    'Train a model on labeled records',
-    '总结这个模型特点和训练数据',
-    '比较两个模型的推理速度',
-    '只改工具调用统计看板，展示模型工具失败次数',
-    'Style the tool-call dashboard for model-specific tool failures',
-    'only troubleshoot HTTP 429 for agent tool retries'
-  ]) {
-    const result = route(prompt, webAgentFiles);
-    assert.ok(!result.candidates.some((item) => item.id === agentId), prompt);
-  }
+test('tool retries alone do not select a specialist', () => {
+  assert.equal(route('模型总是反复调用工具失败，如何让 agent 适应模型？').primary, null);
 });
 
-test('model libraries and diagnosis prose cannot activate a task-scoped method alone', () => {
-  const result = route('Fix the settings form layout', {
-    ...webAgentFiles,
-    'package.json': JSON.stringify({ dependencies: { '@langchain/core': '^1.0.0', 'qwen-agent': '*', react: '^19.0.0' } }),
-    'docs/research.md': 'model-specific tool failures; agent tool retries; model-aware-agent-design'
-  });
-  assert.ok(!result.candidates.some((item) => item.id === agentId));
-});
-
-test('unrelated documentation cannot veto a model/tool investigation', () => {
-  const result = route('Investigate model-specific tool failures', {
-    ...webAgentFiles,
-    'docs/archive.md': 'only train model weights; tool-call dashboard'
-  });
-  assert.equal(result.primary?.id, agentId);
-});
-
-test('new capability can be selected directly', () => {
-  const output = execFileSync(process.execPath, [router, '--capability', agentId, '--json'], { encoding: 'utf8' });
-  assert.equal(JSON.parse(output).matches[0].bodyPath, `capabilities/original/${agentId}/SKILL.md`);
+test('React composition and transition prompts select their respective specialists', () => {
+  assert.equal(route('Design compound components for React').primary.id, 'react-composition');
+  assert.equal(route('Add a shared element transition').primary.id, 'react-transitions');
 });

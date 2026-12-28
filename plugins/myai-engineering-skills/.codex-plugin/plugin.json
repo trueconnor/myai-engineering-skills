@@ -1,6 +1,6 @@
 {
   "name": "myai-engineering-skills",
-  "version": "0.1.0+codex.20260922142504",
+  "version": "0.2.0",
   "description": "A cue-routed engineering skill system: a compact judgment kernel plus a lazily loaded Vercel and product-engineering capability library.",
   "author": {
     "name": "MyAI Engineering Skills contributors"
